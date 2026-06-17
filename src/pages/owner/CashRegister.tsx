@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Banknote, Lock, Unlock, AlertTriangle, TrendingUp, TrendingDown, Plus, Loader2, Receipt } from 'lucide-react';
+import { Banknote, Lock, Unlock, AlertTriangle, TrendingUp, TrendingDown, Plus, Loader2, Receipt, Clock } from 'lucide-react';
 import { useOwnerRestaurant } from '@/hooks/useOwnerRestaurant';
 import {
   useOpenShift,
@@ -111,6 +111,21 @@ const CashRegister = () => {
         </Card>
       ) : (
         <>
+          {(() => {
+            const hoursOpen = (Date.now() - new Date(openShift.opened_at).getTime()) / 3600000;
+            if (hoursOpen < 24) return null;
+            const days = Math.floor(hoursOpen / 24);
+            const hrs = Math.floor(hoursOpen % 24);
+            return (
+              <div className="flex items-start gap-3 p-4 rounded-xl border-2 border-amber-500 bg-amber-500/10 text-amber-800 dark:text-amber-300">
+                <Clock className="w-5 h-5 shrink-0 mt-0.5 text-amber-600" />
+                <div className="flex-1 min-w-0">
+                  <p className="font-bold text-sm">⚠️ শিফট {days} দিন {hrs} ঘণ্টা ধরে খোলা!</p>
+                  <p className="text-xs mt-0.5 opacity-80">দিনের শেষে শিফট close করুন — না হলে হিসাব সঠিক থাকবে না।</p>
+                </div>
+              </div>
+            );
+          })()}
           <Card className="p-5 space-y-4 border-2 border-primary/40 bg-primary/5">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
