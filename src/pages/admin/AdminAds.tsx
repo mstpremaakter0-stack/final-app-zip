@@ -18,7 +18,7 @@ const VIDEO_TYPES = ['video/mp4', 'video/webm'];
 const ACCEPTED_TYPES = [...IMAGE_TYPES, ...VIDEO_TYPES];
 const MAX_IMAGE_MB = 3;
 const MAX_VIDEO_MB = 10;
-const MAX_SLIDES = 5;
+const MAX_SLIDES = 15;
 const RECOMMENDED = { w: 1200, h: 600, ratio: '2:1' };
 
 const AdminAds = () => {
@@ -94,8 +94,19 @@ const AdminAds = () => {
   const onDrop = (e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     setDragActive(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) void validateAndUpload(file);
+    const files = Array.from(e.dataTransfer.files || []);
+    if (files.length) void uploadMultiple(files);
+  };
+
+  const uploadMultiple = async (files: File[]) => {
+    const remaining = MAX_SLIDES - form.slides.length;
+    const toUpload = files.slice(0, remaining);
+    for (const file of toUpload) {
+      await validateAndUpload(file);
+    }
+    if (files.length > remaining) {
+      toast({ title: `শুধু ${remaining}টা upload হয়েছে`, description: `Max ${MAX_SLIDES} slides allowed`, variant: 'destructive' });
+    }
   };
 
   const moveSlide = (i: number, dir: -1 | 1) => {
@@ -246,8 +257,8 @@ const AdminAds = () => {
                       ${dragActive ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
                       <ImagePlus className="w-6 h-6" />
                     </div>
-                    <p className="font-semibold text-sm">+ Add slide (image or video)</p>
-                    <p className="text-[11px] text-muted-foreground">Drag-drop or click. Max {MAX_SLIDES - form.slides.length} more.</p>
+                    <p className="font-semibold text-sm">+ Slides add করুন (image বা video)</p>
+                    <p className="text-[11px] text-muted-foreground">একসাথে একাধিক ছবি select করা যাবে। আরো {MAX_SLIDES - form.slides.length}টা add করা যাবে।</p>
                   </div>
                 )}
               </div>
@@ -258,7 +269,8 @@ const AdminAds = () => {
               type="file"
               accept={ACCEPTED_TYPES.join(',')}
               className="hidden"
-              onChange={(e) => e.target.files?.[0] && validateAndUpload(e.target.files[0])}
+              multiple
+              onChange={(e) => { const files = Array.from(e.target.files || []); if (files.length) void uploadMultiple(files); }}
               disabled={uploading}
             />
           </div>
