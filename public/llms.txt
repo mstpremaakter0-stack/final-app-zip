@@ -1,0 +1,14 @@
+# Flavor
+
+> Smart restaurant QR ordering and management platform — diners scan a QR to order, pay and track meals while restaurant owners run menus, kitchen, staff and online delivery from one place.
+
+## Pages
+
+- [Home](/): Product overview, features and FAQ for Flavor.
+- [Winners](/winners): Live feed of spin-the-wheel prize winners across restaurants.
+- [Online food ordering](/online): Browse partner restaurants and order delivery.
+
+## Optional
+
+- [Become a partner restaurant](/online/become-partner): Onboarding for restaurant owners.
+- [Become a delivery rider](/online/become-rider): Onboarding for riders.

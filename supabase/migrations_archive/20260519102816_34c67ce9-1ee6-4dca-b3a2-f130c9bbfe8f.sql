@@ -1,0 +1,1 @@
+ALTER TYPE public.online_service_type ADD VALUE IF NOT EXISTS 'pickup_drop';

@@ -1,0 +1,17 @@
+{
+  "name": "Flavor Staff",
+  "short_name": "Staff",
+  "description": "Flavor staff app — table service & orders",
+  "start_url": "/staff/dashboard?source=pwa",
+  "id": "/staff",
+  "scope": "/staff",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#D6246E",
+  "categories": ["business", "food"],
+  "icons": [
+    { "src": "/icons/staff-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/staff-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

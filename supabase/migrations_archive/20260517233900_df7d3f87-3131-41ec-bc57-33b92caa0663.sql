@@ -1,0 +1,1 @@
+ALTER TABLE public.online_order_reviews ALTER COLUMN user_id DROP NOT NULL;

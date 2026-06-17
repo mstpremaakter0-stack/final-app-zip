@@ -1,0 +1,11 @@
+DO $$
+BEGIN
+  ALTER TABLE public.menu_items REPLICA IDENTITY FULL;
+EXCEPTION WHEN OTHERS THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  ALTER PUBLICATION supabase_realtime ADD TABLE public.menu_items;
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;

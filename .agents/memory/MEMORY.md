@@ -1,0 +1,1 @@
+- [Perf audit decisions](perf-audit.md) — All polling/query/index fixes for 10K restaurant scale; what was changed and why.

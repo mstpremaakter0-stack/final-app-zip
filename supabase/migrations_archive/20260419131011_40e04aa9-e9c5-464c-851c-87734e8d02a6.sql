@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.order_belongs_to_restaurant(uuid, uuid) TO anon, authenticated;

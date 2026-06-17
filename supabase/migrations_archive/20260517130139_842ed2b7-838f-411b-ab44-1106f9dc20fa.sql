@@ -1,0 +1,1 @@
+ALTER TABLE public.online_orders REPLICA IDENTITY FULL;

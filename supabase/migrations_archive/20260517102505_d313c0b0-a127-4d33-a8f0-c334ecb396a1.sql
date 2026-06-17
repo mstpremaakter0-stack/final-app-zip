@@ -1,0 +1,1 @@
+ALTER TABLE public.platform_settings ADD COLUMN IF NOT EXISTS online_max_radius_km numeric NOT NULL DEFAULT 5;

@@ -1,0 +1,1 @@
+ALTER TABLE public.rider_applications ADD COLUMN IF NOT EXISTS email text;

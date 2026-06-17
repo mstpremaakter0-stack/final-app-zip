@@ -1,0 +1,17 @@
+{
+  "name": "Flavor Admin",
+  "short_name": "Admin",
+  "description": "Flavor owner & admin dashboard",
+  "start_url": "/owner/dashboard?source=pwa",
+  "id": "/owner",
+  "scope": "/owner",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#0F172A",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "/icons/admin-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/admin-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

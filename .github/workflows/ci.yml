@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Typecheck • Lint • Dashboard ref-warning scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Hard gate: TypeScript must compile cleanly.
+      - name: TypeScript typecheck
+        run: bunx tsc --noEmit
+
+      # Soft gate: ESLint output is reported but does not fail the build,
+      # because the repo currently has many pre-existing lint warnings
+      # outside the dashboard scope. Tighten this to `bun run lint` once
+      # the backlog is cleaned up.
+      - name: ESLint (informational)
+        run: bun run lint || true
+        continue-on-error: true
+
+      # Hard gate: explicitly fails CI if any component rendered by
+      # src/pages/owner/Dashboard.tsx (transitively) would trigger
+      # React's "Function components cannot be given refs" warning.
+      - name: Dashboard ref-warning scan (HARD FAIL)
+        run: bun scripts/check-dashboard-refs.mjs

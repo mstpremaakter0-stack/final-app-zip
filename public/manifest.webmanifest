@@ -1,0 +1,21 @@
+{
+  "name": "Flavor — Smart Restaurant",
+  "short_name": "Flavor",
+  "description": "Order, loyalty & restaurant management",
+  "start_url": "/?source=pwa",
+  "id": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#D6246E",
+  "categories": ["food", "business", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "অর্ডার করুন", "url": "/order", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Entry ড্যাশবোর্ড", "url": "/entry/dashboard", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

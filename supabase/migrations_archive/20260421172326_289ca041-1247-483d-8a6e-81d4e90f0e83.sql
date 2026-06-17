@@ -1,0 +1,1 @@
+ALTER TABLE public.partner_api_keys ADD COLUMN IF NOT EXISTS last_used_ip text;

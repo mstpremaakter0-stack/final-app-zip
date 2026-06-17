@@ -1,0 +1,13 @@
+project_id = "jghyehzdzxogluzvjmmf"
+[functions.archive-old-orders]
+verify_jwt = false
+[functions.menu-cached]
+verify_jwt = false
+[functions.restaurants-cached]
+verify_jwt = false
+[functions.loyalty-cached]
+verify_jwt = false
+[functions.rider-api]
+verify_jwt = false
+[functions.customer-forgot-password]
+verify_jwt = false

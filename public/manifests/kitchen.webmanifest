@@ -1,0 +1,17 @@
+{
+  "name": "Flavor Kitchen",
+  "short_name": "Kitchen",
+  "description": "Flavor kitchen display — incoming tickets & prep status",
+  "start_url": "/kitchen/dashboard?source=pwa",
+  "id": "/kitchen",
+  "scope": "/kitchen",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#E11D48",
+  "categories": ["food", "business"],
+  "icons": [
+    { "src": "/icons/kitchen-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/kitchen-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,214 @@
+Overview
+Dashboard, analytics, health, logs.
+
+Overview
+Main snapshot
+
+Business Analytics
+Revenue & growth
+
+Health
+System status
+
+Cache Metrics
+Cache performance
+
+Audit Log
+Admin actions
+
+Notification Debug
+Dev only📂 All Operations tools
+🏠 Owner
+
+বাং
+Operations
+Support, approvals, rider operations.
+
+Support
+1
+
+App Applications
+3
+
+Riders
+5
+Support Inbox
+User tickRestaurant Apps
+New restaurant signups
+
+Rider Apps
+New rider signups
+
+Partner Apps
+Partner signupsRider Management
+Manage riders
+
+Rider Chat
+Chat with riders
+
+Delivery & Pricing
+সব delivery fee এক জায়গায়
+
+Live City Map
+Live tracking
+
+Late Orders
+৫ মিনিটে receive হয়নিRestaurants
+All restaurants
+
+Customers
+Customer accounts
+
+Admins
+Admin users
+
+Entry Users
+Entry accounts
+
+Master Link
+Outlet linkingDirectory
+5
+
+Finance
+6
+Finance
+Overview
+
+Credits
+Restaurant credits
+
+Donations
+Donation records
+
+Payment Verifications
+Verify payments
+
+Master Payout Accounts
+Payout setup
+
+Owner Settlements
+Restaurant owner payoutsPromotions
+4
+
+Loyalty & Rewards
+6
+
+Engagement
+3
+Ads
+Ad campaigns
+
+Coupons
+Discount codes
+
+Spins
+Spin wheel
+
+Happy Hour
+Time-based offersLoyalty
+Loyalty programs
+
+Loyalty Offers
+Reward offers
+
+Check-in Rewards
+Daily check-in
+
+Member Offers
+Member-only
+
+Referrals
+Referral program
+
+Green Account
+Eco rewardsWhatsApp
+WhatsApp blast
+
+Push Notifications
+App push
+
+Engagement Settings
+ConfigSecurity
+Fraud, suspensions, kill-switches.
+
+Blacklist
+Blocked users
+
+Fraud Detection
+Suspicious activity
+
+GPS Anomalies
+GPS issues
+
+Suspensions
+Suspended accounts
+
+Kill Switches
+Service toggles
+
+Trust Monitor
+Trust scores
+
+Rider Score & Fraud
+Rider safety
+
+Auto Discounts & Push
+Auto rules
+
+Pixel & Ads Analytics
+Tracking data📂 All Configuration tools
+🏠 Owner
+
+বাং
+Configuration
+App settings, branding, messaging.
+
+App Settings
+4
+
+Messaging
+2
+Features
+Feature flags
+
+Customer App Settings
+Customer config
+
+Branding
+Logo & colors
+
+Policies
+Terms & policyEmail Templates
+Email design
+
+SMS / Push
+Notification setupSystem & Tools
+Entry system, platform tools.
+
+Entry System
+3
+
+Platform
+5
+Entry Reports
+Performance
+
+Entry Promos & Tiers
+Tier offers
+
+Entry Onboarding
+Onboarding flow3
+
+Platform
+5
+Controls
+Global controls
+
+Partner API
+API keys
+
+Backups
+Data backups
+
+Export
+Data export

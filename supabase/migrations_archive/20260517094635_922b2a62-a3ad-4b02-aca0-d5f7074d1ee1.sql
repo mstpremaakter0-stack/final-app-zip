@@ -1,0 +1,1 @@
+ALTER TABLE public.restaurants ADD COLUMN IF NOT EXISTS online_delivery_time_text TEXT DEFAULT '৩০-৪৫ মিনিট';

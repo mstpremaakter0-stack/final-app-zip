@@ -1,0 +1,1 @@
+ALTER TABLE public.platform_settings ADD COLUMN IF NOT EXISTS online_min_delivery_fee numeric NOT NULL DEFAULT 0;

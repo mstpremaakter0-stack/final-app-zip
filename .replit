@@ -1,0 +1,56 @@
+modules = ["nodejs-20"]
+[nix]
+channel = "stable-25_05"
+
+[agent]
+expertMode = true
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3001
+
+[[ports]]
+localPort = 5002
+externalPort = 3002
+
+[userenv]
+
+[userenv.shared]
+VITE_SUPABASE_URL = "https://jghyehzdzxogluzvjmmf.supabase.co"
+VITE_SUPABASE_PROJECT_ID = "jghyehzdzxogluzvjmmf"
+VITE_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpnaHllaHpkenhvZ2x1enZqbW1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY4ODkyODcsImV4cCI6MjA5MjQ2NTI4N30.K7H7uNMlAN2vqLMndIMAwVbkpgGqRMp55ezMaWnKmM8"
+SUPABASE_DB_PASSWORD = "Rahim@175967"
+VITE_PUBLIC_ORIGIN = "https://jghyehzdzxogluzvjmmf.supabase.co"
+
+[deployment]
+deploymentTarget = "static"
+build = ["npm", "run", "build"]
+publicDir = "dist"
