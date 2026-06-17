@@ -10,24 +10,28 @@ const AdminFinance = () => {
     queryKey: ['admin-finance'],
     queryFn: async () => {
       const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
-      const [restRes, ordersRes, creditsRes] = await Promise.all([
+      const [restRes, ordersRes, onlineRes, creditsRes] = await Promise.all([
         supabase.from('restaurants').select('id, name, slug').limit(5000),
-        supabase.from('orders').select('restaurant_id, total, platform_fee').gte('created_at', since).limit(100_000),
+        supabase.from('orders').select('restaurant_id, total, platform_fee, status').gte('created_at', since).neq('status', 'cancelled').limit(100_000),
+        supabase.from('online_orders').select('restaurant_id, total, platform_fee, status').gte('created_at', since).neq('status', 'cancelled').limit(100_000),
         supabase.from('restaurant_credits').select('restaurant_id, balance').limit(5000),
       ]);
       const restaurants = restRes.data || [];
       const orders = ordersRes.data || [];
+      const onlineOrders = onlineRes.data || [];
       const credits = creditsRes.data || [];
-      const totalFee = orders.reduce((s, o) => s + Number(o.platform_fee || 0), 0);
-      const totalRev = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const allOrders = [...orders, ...onlineOrders];
+      const totalFee = allOrders.reduce((s, o) => s + Number(o.platform_fee || 0), 0);
+      const totalRev = allOrders.reduce((s, o) => s + Number(o.total || 0), 0);
       const byRest = restaurants.map((r) => {
         const rOrders = orders.filter((o) => o.restaurant_id === r.id);
+        const rOnline = onlineOrders.filter((o) => o.restaurant_id === r.id);
         const cr = credits.find((c) => c.restaurant_id === r.id);
         return {
           ...r,
-          orderCount: rOrders.length,
-          revenue: rOrders.reduce((s, o) => s + Number(o.total), 0),
-          fee: rOrders.reduce((s, o) => s + Number(o.platform_fee || 0), 0),
+          orderCount: rOrders.length + rOnline.length,
+          revenue: [...rOrders, ...rOnline].reduce((s, o) => s + Number(o.total), 0),
+          fee: [...rOrders, ...rOnline].reduce((s, o) => s + Number(o.platform_fee || 0), 0),
           balance: Number(cr?.balance ?? 0),
         };
       }).sort((a, b) => b.fee - a.fee);
