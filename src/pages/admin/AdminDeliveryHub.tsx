@@ -3,7 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Bike, Info } from "lucide-react";
 import AdminDeliveryPricing from "./AdminDeliveryPricing";
 import AdminSurchargeSettings from "./AdminSurchargeSettings";
-import AdminEntryPricing from "./AdminEntryPricing";
 
 export default function AdminDeliveryHub() {
   return (
@@ -35,7 +34,7 @@ export default function AdminDeliveryHub() {
         </TabsContent>
 
         <TabsContent value="dynamic" className="mt-4">
-          <AdminEntryPricing />
+          <AdminDeliveryPricing />
         </TabsContent>
 
         <TabsContent value="info" className="mt-4">
