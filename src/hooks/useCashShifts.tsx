@@ -106,7 +106,8 @@ export const useLiveShiftTotals = (shift?: CashShift | null) =>
           .select('total, payment_method, status')
           .eq('restaurant_id', shift!.restaurant_id)
           .gte('created_at', since)
-          .neq('status', 'cancelled'),
+          .neq('status', 'cancelled')
+          .neq('source', 'pos'),
         supabase
           .from('cash_shift_movements')
           .select('type, amount')
@@ -185,11 +186,13 @@ export const useCloseShiftMutation = (restaurantId?: string) => {
     }) => {
       const { data: { user } } = await supabase.auth.getUser();
       const grandTotal = totals.cash + totals.bkash + totals.nagad + totals.card + totals.other;
+      const variance = actualCash - totals.expectedCash;
       const { data, error } = await supabase
         .from('cash_shifts')
         .update({
           status: 'closed',
           actual_cash: actualCash,
+          variance,
           expected_cash: totals.expectedCash,
           cash_sales: totals.cash,
           bkash_sales: totals.bkash,
